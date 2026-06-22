@@ -24,9 +24,13 @@ func (Cloner) Clone(ctx context.Context, url string) (string, func(), error) {
 	}
 	cleanup := func() { os.RemoveAll(dir) }
 
+	fmt.Fprintf(os.Stderr, "Cloning %s ...\n", url)
 	_, err = gogit.PlainCloneContext(ctx, dir, false, &gogit.CloneOptions{
-		URL:   url,
-		Depth: 1,
+		URL:          url,
+		Depth:        1,
+		SingleBranch: true,
+		Tags:         gogit.NoTags,
+		Progress:     os.Stderr,
 	})
 	if err != nil {
 		return "", cleanup, fmt.Errorf("clone %q: %w", url, err)
