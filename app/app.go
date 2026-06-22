@@ -2,6 +2,7 @@ package app
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"os"
 	"text/tabwriter"
@@ -25,6 +26,10 @@ func New() *App {
 
 func (a *App) Run(ctx context.Context, repoURL string) error {
 	result, err := a.checker.Check(ctx, repoURL)
+	if errors.Is(err, gomodparser.ErrNoGoModule) {
+		fmt.Println("\nRepository does not contain a Go module (go.mod not found).")
+		return nil
+	}
 	if err != nil {
 		return err
 	}
