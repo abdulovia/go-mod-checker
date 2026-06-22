@@ -39,7 +39,7 @@ func printResult(r entity.CheckerResult) {
 		goVersion = "(unspecified)"
 	}
 
-	fmt.Printf("Module:  %s\n", r.Module.Name)
+	fmt.Printf("\nModule:  %s\n", r.Module.Name)
 	fmt.Printf("Go:      %s\n\n", goVersion)
 
 	if len(r.Dependencies) == 0 {
